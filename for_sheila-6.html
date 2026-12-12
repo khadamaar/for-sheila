@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sheila ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Trebuchet MS',sans-serif;background:linear-gradient(135deg,#ffe0ec,#fff0f5,#fce4ec);color:#a83c65;text-align:center;overflow-x:hidden}
+main{padding:35px 18px;max-width:700px;margin:auto}
+h1{font-size:38px}h2{color:#d64f83}p{line-height:1.8}
+.card{background:#ffffffd9;border-radius:25px;padding:27px 20px;margin:24px 0;box-shadow:0 8px 30px #e99ab333}
+button{border:0;border-radius:30px;background:#ed75a2;color:white;padding:13px 20px;font-size:15px;font-weight:bold;margin:7px;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.05)}
+.heart{font-size:55px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+#letter{display:none}#message{min-height:45px;font-weight:bold}
+.float{position:fixed;bottom:-40px;pointer-events:none;z-index:9999;animation:floatUp 5s linear forwards}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#pinScreen{position:fixed;inset:0;background:linear-gradient(135deg,#ffcade,#fff0f5,#f8b8d1);z-index:20000;display:flex;justify-content:center;align-items:center;padding:20px}
+.pin-box{background:white;border-radius:28px;padding:35px 22px;width:100%;max-width:380px;box-shadow:0 10px 40px #d86c9b55}
+.pin-box input{width:100%;padding:15px;border:2px solid #f3a3c1;border-radius:15px;text-align:center;font-size:18px;outline:none;color:#a83c65}
+#pinMessage{min-height:45px;font-size:14px;font-weight:bold}
+.game-area{background:#fff0f5;border-radius:18px;padding:15px;margin-top:15px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.memory-card{background:#ed75a2;color:white;border-radius:12px;min-height:65px;font-size:25px;padding:10px 0}
+.memory-card.open,.memory-card.matched{background:white;color:#d64f83;border:2px solid #ed75a2}
+.memory-card.matched{opacity:.65}
+.quiz-option{display:block;width:100%;margin:8px 0}
+#catchArea{position:relative;height:300px;overflow:hidden;background:linear-gradient(#ffe0ec,#fff);border-radius:18px;border:2px dashed #ed75a2;touch-action:manipulation}
+.catch-heart{position:absolute;font-size:30px;cursor:pointer;user-select:none}
+.burst{position:fixed;z-index:15000;pointer-events:none;font-size:25px;animation:burst 1s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.8);opacity:0}}
+footer{padding:20px;font-size:13px}
+@media(max-width:400px){h1{font-size:32px}}
+</style>
+</head>
+<body>
+<div id="pinScreen">
+  <div class="pin-box">
+    <div style="font-size:55px">💗</div>
+    <h2>Lagu favorit kita berdua</h2>
+    <p>Masukkan judul lagu rahasia kita untuk membuka hadiah ini! 💌</p>
+    <input type="text" id="pinInput" placeholder="Masukkan judul lagu..." autocomplete="off">
+    <button onclick="checkPin()">Buka Hadiah ❤️</button>
+    <p id="pinMessage"></p>
+    <p style="font-size:12px;color:#d78ca5">Petunjuk akan muncul jika kamu lupa hehe 🤭</p>
+  </div>
+</div>
+
+<audio id="music" loop><source src="mistikus-cinta.mp3" type="audio/mpeg"></audio>
+
+<main id="website">
+<div class="heart">💗</div>
+<h1>Hi, Sheila!</h1>
+<p>Ada seseorang yang punya pesan spesial buat kamu...</p>
+
+<div class="card">
+<h2>Untuk Perempuan Favoritku 🌷</h2>
+<p>Hai Sheila, hadiah kecil ini untuk Sheila karena sudah menerima Adam. Mungkin sederhana, tapi Adam membuatnya dengan penuh rasa sayang khusus untuk kamu!!</p>
+<button onclick="openLetter()">Buka surat rahasia 💌</button>
+</div>
+
+<div class="card" id="letter">
+<h2>Dear Sheila ❤️</h2>
+<p>Adam cuma mau bilang terima kasih sudah hadir dalam hidupku. Terima kasih sudah menjadi bagian dari hari-hariku.<br><br>
+Adam mungkin bukan orang yang sempurna, tapi Adam ingin terus belajar menjadi seseorang yang bisa membuat Sheila bahagia.<br><br>
+Jangan pernah lupa kalau kamu itu berharga, kamu itu spesial, dan kamu pantas mendapatkan banyak kebahagiaan!!<br><br>
+Adam sangat-sangat mencintai Sheila. Adam selalu bangga dengan Sheila!! 💗<br><br>I LOVE U, SHEILA! 💗</p>
+<div style="font-size:35px">YEYEYEY 💕</div>
+</div>
+
+<div class="card">
+<h2>Satu pertanyaan nih 😋</h2><p>Sheila sayang Adam enggak?</p>
+<button onclick="yes()">SAYANG BANGET, SHEILA SAYANG ADAM ❤️</button>
+<button id="noBtn" onclick="no()">Enggak, Sheila lebih sayang boba 😝</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Pesan kecil untuk Sheila 💕</h2>
+<p id="random">Kamu adalah alasan sederhana kenapa hari-hari Adam terasa lebih indah.</p>
+<button onclick="newMessage()">Pesan lainnya ✨</button>
+</div>
+
+<div class="card">
+<h2>🎮 Love Memory</h2><p>Cari dan cocokkan pasangan emoji yang sama!</p>
+<div class="game-area"><div class="memory-grid" id="memoryGrid"></div><p id="memoryResult">Pasangan ditemukan: 0/4</p><button onclick="startMemory()">Main ulang 🔄</button></div>
+</div>
+
+<div class="card">
+<h2>💌 Seberapa Kenal Adam?</h2><p>Jawab enam pertanyaan tentang Adam!</p>
+<div class="game-area"><h3 id="quizQuestion"></h3><div id="quizOptions"></div><p id="quizResult"></p><p id="quizProgress"></p><button onclick="nextQuiz()">Pertanyaan berikutnya ➜</button></div>
+</div>
+
+<div class="card">
+<h2>💗 Catch The Hearts</h2><p>Tangkap hati yang muncul sebanyak mungkin!</p>
+<div class="game-area"><p>Skor: <b id="score">0</b></p><div id="catchArea"></div><button onclick="startCatch()">Mulai permainan ▶</button><p id="catchResult"></p></div>
+</div>
+
+<footer><p>Made with ❤️ just for Sheila</p><p>A little website, a lot of love.</p><p>Forever Adam & Sheila 💗</p></footer>
+</main>
+
+<script>
+function checkPin(){
+ const input=document.getElementById('pinInput').value.trim().toLowerCase();
+ const message=document.getElementById('pinMessage');
+ if(input==='mistikus cinta'){
+  message.innerText='YEAYYYY BENARRR! 💗';
+  document.getElementById('pinScreen').style.display='none';
+  const music=document.getElementById('music');
+  music.play().catch(()=>{});
+  hearts();
+ }else{
+  message.innerText='Salah hehe 😝 lagunya Dewa 19, dutt';
+  message.style.color='#e64c78';sadRain();
+ }
+}
+document.getElementById('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkPin()});
+function openLetter(){document.getElementById('letter').style.display='block';document.getElementById('letter').scrollIntoView({behavior:'smooth'})}
+function emojiRain(emojis,amount=35){
+ for(let i=0;i<amount;i++){
+  const el=document.createElement('div');el.className='float';
+  el.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.left=Math.random()*100+'vw';el.style.fontSize=(18+Math.random()*25)+'px';
+  el.style.animationDuration=(3+Math.random()*3)+'s';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),6500);
+ }
+}
+function hearts(){emojiRain(['❤️','💗','💕','🌸','🌷','💖'],35)}
+function sadRain(){emojiRain(['😔','😢','💔'],45)}
+function wrongRain(){emojiRain(['❌','😩'],35)}
+function correctRain(){emojiRain(['💯','🥳'],35)}
+let noScale=1;
+function yes(){document.getElementById('message').innerText='YEAYYYY! Adam juga sayang Sheila banyaaak banyaakk! ❤️';hearts()}
+function no(){noScale=Math.max(.1,noScale-.15);document.getElementById('noBtn').style.transform=`scale(${noScale})`;document.getElementById('message').innerText='YAHHHH 😭 Adam kalah sama Boba yaaa?';sadRain()}
+const messages=[
+'Sheila, jangan lupa bahagia hari ini ya! Adam selalu mencintai Sheila.',
+'Kalau dunia sedang berat, ingat kamu enggak sendirian. Adam selalu ada buat Sheila. ❤️',
+'Adam bersyukur bisa kenal Sheila. Terima kasih karena Sheila masih mau kasih kesempatan buat Adam.',
+'Semoga kita punya banyak cerita indah bersama.',
+'You are my favorite person, Sheila!',
+'Adam akan selalu bangga sama Sheila. Jangan pernah menyerah ya sayang! 💗'
+];
+function newMessage(){document.getElementById('random').innerText=messages[Math.floor(Math.random()*messages.length)]}
+
+const symbols=['👽','🧋','🐶','💝'];
+let first=null,second=null,lock=false,matched=0;
+function startMemory(){
+ const grid=document.getElementById('memoryGrid');grid.innerHTML='';
+ first=null;second=null;lock=false;matched=0;
+ document.getElementById('memoryResult').innerText='Pasangan ditemukan: 0/4';
+ [...symbols,...symbols].sort(()=>Math.random()-.5).forEach(symbol=>{
+  const btn=document.createElement('button');btn.className='memory-card';btn.innerText='?';
+  btn.onclick=()=>{
+   if(lock||btn.classList.contains('open')||btn.classList.contains('matched'))return;
+   btn.innerText=symbol;btn.classList.add('open');
+   if(!first)first=btn;
+   else{
+    second=btn;lock=true;
+    if(first.innerText===second.innerText){
+     first.classList.add('matched');second.classList.add('matched');matched++;
+     document.getElementById('memoryResult').innerText='Pasangan ditemukan: '+matched+'/4';
+     first=null;second=null;lock=false;
+     if(matched===4){document.getElementById('memoryResult').innerText='YEAY! Sheila berhasil menemukan semuanya! ❤️';hearts()}
+    }else setTimeout(()=>{first.innerText='?';second.innerText='?';first.classList.remove('open');second.classList.remove('open');first=null;second=null;lock=false},800);
+   }
+  };
+  grid.appendChild(btn);
+ });
+}
+startMemory();
+
+const quiz=[
+{q:'1. Siapa orang yang paling Adam?',a:['a. Carmen','b. Sheila','c. diri Adam sendiri'],correct:[1]},
+{q:'2. Apa yang paling Sheila sukai?',a:['a. Adam','b. Boba','c. Mail'],correct:[0]},
+{q:'3. Warna apa yang paling Adam sukai?',a:['a. Biru','b. Kuning','c. Merah muda'],correct:[0]},
+{q:'4. Untuk siapa hadiah ini diberikan?',a:['a. Sheila si cantik','b. Teman Adam','c. Orang random'],correct:[0]},
+{q:'5. Seberapa sayang Sheila kepada Adam?',a:['a. SAYAAANG BANGETT, sampai alien terheran-heran','b. ngga tau, mending sayang mail','c. jawaban a, I LOVE U ADAM'],correct:[0,2]},
+{q:'6. Kapan Sheila dan Adam balikan?',a:['a. 10-11-26','b. 12-12-26','c. 22-12-26'],correct:[0]}
+];
+let quizIndex=0,quizScore=0,answered=false;
+function showQuiz(){
+ const q=quiz[quizIndex];document.getElementById('quizQuestion').innerText=q.q;
+ document.getElementById('quizOptions').innerHTML='';document.getElementById('quizResult').innerText='';
+ document.getElementById('quizProgress').innerText='Pertanyaan '+(quizIndex+1)+' dari 6';answered=false;
+ q.a.forEach((answer,index)=>{
+  const btn=document.createElement('button');btn.className='quiz-option';btn.innerText=answer;
+  btn.onclick=()=>{
+   if(answered)return;answered=true;
+   if(q.correct.includes(index)){
+    quizScore++;document.getElementById('quizResult').innerText=quizIndex===4?'BENARRR! SHEILA SAYANG ADAM BANGETTT! 💯🥳':'BENARRRR! YEAYYY! 💯🥳';correctRain();
+   }else{document.getElementById('quizResult').innerText='SALAHHH HEHE 😭 Coba lebih teliti ya Sheila!';wrongRain()}
+  };
+  document.getElementById('quizOptions').appendChild(btn);
+ });
+}
+function nextQuiz(){
+ if(!answered){document.getElementById('quizResult').innerText='Jawab dulu dong Sheila hehe 😝';return}
+ if(quizIndex===5){
+  document.getElementById('quizQuestion').innerText='YEAYYYY! SEMUA PERTANYAAN SELESAI! ❤️';
+  document.getElementById('quizOptions').innerHTML='';
+  document.getElementById('quizResult').innerText='Skor Sheila: '+quizScore+'/6. Adam tetap sayang Sheila! 💗';
+  document.getElementById('quizProgress').innerText='Quiz selesai!';quizIndex=0;answered=false;quizScore=0;hearts();return;
+ }
+ quizIndex++;showQuiz();
+}
+showQuiz();
+
+let score=0,catchTimer=null,catchEndTimer=null,catchRunning=false;
+function heartExplosion(element){
+ const rect=element.getBoundingClientRect(),centerX=rect.left+rect.width/2,centerY=rect.top+rect.height/2;
+ for(let i=0;i<14;i++){
+  const particle=document.createElement('div');particle.className='burst';particle.innerText='💕';
+  particle.style.left=centerX+'px';particle.style.top=centerY+'px';
+  const angle=Math.random()*Math.PI*2,distance=35+Math.random()*75;
+  particle.style.setProperty('--x',Math.cos(angle)*distance+'px');particle.style.setProperty('--y',Math.sin(angle)*distance+'px');
+  document.body.appendChild(particle);setTimeout(()=>particle.remove(),1100);
+ }
+}
+function startCatch(){
+ if(catchRunning)return;clearInterval(catchTimer);clearTimeout(catchEndTimer);
+ score=0;catchRunning=true;const area=document.getElementById('catchArea');area.innerHTML='';
+ document.getElementById('score').innerText=score;
+ document.getElementById('catchResult').innerText='Tangkap sebanyak mungkin dalam 15 detik! 💗';
+ function spawnHeart(){
+  if(!catchRunning)return;const h=document.createElement('span');h.className='catch-heart';h.innerText='💗';
+  h.style.left=Math.random()*85+'%';h.style.top=Math.random()*80+'%';
+  h.onclick=()=>{if(!catchRunning)return;score++;document.getElementById('score').innerText=score;heartExplosion(h);h.remove()};
+  area.appendChild(h);setTimeout(()=>h.remove(),1100);
+ }
+ spawnHeart();catchTimer=setInterval(spawnHeart,450);
+ catchEndTimer=setTimeout(()=>{
+  clearInterval(catchTimer);catchRunning=false;area.innerHTML='🌸💗🌸';
+  document.getElementById('catchResult').innerText='Waktu habis! Skor Sheila: '+score+'! ❤️';
+  if(score>=15)hearts();
+ },15000);
+}
+setInterval(()=>{
+ if(document.getElementById('pinScreen').style.display==='none'){
+  const h=document.createElement('div');h.className='float';h.innerText=['💗','💕','🌸','❤️'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';document.body.appendChild(h);setTimeout(()=>h.remove(),5000);
+ }
+},1800);
+</script>
+</body>
+</html>
